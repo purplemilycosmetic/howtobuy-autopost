@@ -1,4 +1,4 @@
-# howtobuy-autopos
+# howtobuy-autopost
 
 每天台灣時間約下午 5 點，自動替 IG 帳號 howtobuy_ai 發一支蝦皮好物 Reel。
 
