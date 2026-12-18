@@ -6,7 +6,12 @@ import time
 import requests
 
 API_VERSION = os.environ.get("IG_API_VERSION", "v24.0")
-BASE = f"https://graph.instagram.com/{API_VERSION}"
+
+
+def _base(token):
+    # Instagram-login tokens start with "IG"; Facebook/business tokens use graph.facebook.com.
+    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+    return f"https://{host}/{API_VERSION}"
 
 
 def _check(r):
@@ -18,6 +23,7 @@ def _check(r):
 def publish_reel(video_url, caption):
     token = os.environ["IG_TOKEN"].strip()
     user_id = os.environ["IG_USER_ID"].strip()
+    BASE = _base(token)
 
     container = _check(requests.post(
         f"{BASE}/{user_id}/media",

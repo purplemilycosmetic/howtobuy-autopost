@@ -22,7 +22,7 @@ jobs:
       PRODUCTS_CSV_URL: ${{ vars.PRODUCTS_CSV_URL }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_USER_ID: "17841477733767555"
     steps:
       - uses: actions/checkout@v4
 

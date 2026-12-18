@@ -6,6 +6,7 @@
 """
 
 import glob
+import json
 import os
 import sys
 import time
@@ -27,7 +28,50 @@ def pages_base():
     return f"https://{owner.lower()}.github.io/{repo}"
 
 
+QUEUE_JSON = os.path.join(ROOT, "data", "queue.json")
+
+
+def _from_queue(posted):
+    """Use a ready-made video (e.g. made in Gemini) queued in data/queue.json.
+
+    Each queue item: {"video": "media/x.mp4", "caption": "...", "name": "...",
+    "affiliate_link": "...", "image_url": "..."}. Returns True if one was taken.
+    """
+    if not os.path.exists(QUEUE_JSON):
+        return False
+    with open(QUEUE_JSON, encoding="utf-8") as f:
+        queue = json.load(f)
+    if not queue:
+        return False
+    item = queue.pop(0)
+    n = max([e["n"] for e in posted], default=0) + 1
+    entry = {
+        "n": n,
+        "name": item.get("name", ""),
+        "product_url": item.get("product_url", ""),
+        "affiliate_link": item.get("affiliate_link", ""),
+        "image_url": item.get("image_url", ""),
+        "date": products.today(),
+        "video": item["video"],
+        "caption": item["caption"].replace("{n}", str(n)),
+        "ig_media_id": None,
+    }
+    posted.append(entry)
+    products.save_posted(posted)
+    with open(QUEUE_JSON, "w", encoding="utf-8") as f:
+        json.dump(queue, f, ensure_ascii=False, indent=2)
+    site.build_site([e for e in posted if e.get("affiliate_link")])
+    print(f"從佇列發片：第 {n} 號 {entry['name']}")
+    return True
+
+
 def prepare():
+    posted = products.load_posted()
+    if posted and not posted[-1].get("ig_media_id"):
+        print("上次沒發成功，重試同一支")
+        return True
+    if _from_queue(posted):
+        return True
     items = products.load_products()
     posted = products.load_posted()
     product, n, idx = products.pick_next(items, posted)
