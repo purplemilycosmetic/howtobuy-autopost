@@ -1,0 +1,1 @@
+# howtobuy-autopos
