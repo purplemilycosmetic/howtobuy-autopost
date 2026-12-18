@@ -1,0 +1,31 @@
+name: 每月更新 IG 權杖
+
+on:
+  schedule:
+    - cron: "0 2 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 更新權杖
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TOKEN_FILE: ${{ runner.temp }}/ig_token
+        run: python -m autopost.main refresh
+      - name: 存回 GitHub 金鑰
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::沒有設定 GH_PAT，新權杖沒辦法自動存回。請在 60 天內手動更新 IG_TOKEN，或照 README 加上 GH_PAT。"
+            exit 0
+          fi
+          gh secret set IG_TOKEN --repo "${{ github.repository }}" < "${{ runner.temp }}/ig_token"
+          rm -f "${{ runner.temp }}/ig_token"

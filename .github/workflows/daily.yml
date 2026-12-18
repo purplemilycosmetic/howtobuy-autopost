@@ -1,0 +1,65 @@
+name: 每日發片
+
+on:
+  schedule:
+    # 08:40 UTC = 台灣時間 16:40。GitHub 排程常會晚 5 到 20 分鐘，所以提早開始，約 5 點發出。
+    - cron: "40 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PRODUCTS_CSV_URL: ${{ vars.PRODUCTS_CSV_URL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安裝工具
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          pip install -r requirements.txt
+
+      - name: 選商品、寫文案、做影片
+        id: prepare
+        run: python -m autopost.main prepare
+
+      - name: 上傳影片和商品連結頁
+        if: steps.prepare.outputs.ready == 'true'
+        run: |
+          git config user.name "howtobuy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs data
+          git commit -m "準備第 $(python -c 'import json;print(json.load(open("data/posted.json"))[-1]["n"])') 號影片"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: 發到 Instagram
+        if: steps.prepare.outputs.ready == 'true'
+        run: python -m autopost.main publish
+
+      - name: 記錄已發文
+        if: steps.prepare.outputs.ready == 'true'
+        run: |
+          git add -A docs data
+          git commit -m "已發 IG Reel" || true
+          git push
