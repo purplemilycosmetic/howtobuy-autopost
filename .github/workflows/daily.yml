@@ -51,6 +51,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A docs data
           git commit -m "準備第 $(python -c 'import json;print(json.load(open("data/posted.json"))[-1]["n"])') 號影片"
+          git pull --rebase
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
         env:
@@ -65,4 +66,5 @@ jobs:
         run: |
           git add -A docs data
           git commit -m "已發 IG Reel" || true
+          git pull --rebase
           git push

@@ -1,4 +1,4 @@
-"""Publish a Reel with the Instagram API (Instagram Login, no Facebook Page)."""
+"""Publish Reels and image posts with the Instagram API."""
 
 import os
 import time
@@ -52,6 +52,54 @@ def publish_reel(video_url, caption):
         data={"creation_id": container, "access_token": token}, timeout=60,
     ))["id"]
     print("發布成功，media id:", media_id)
+    return media_id
+
+
+def _wait_ready(BASE, container, token, minutes=10):
+    for _ in range(minutes * 6):
+        status = _check(requests.get(
+            f"{BASE}/{container}", params={"fields": "status_code,status", "access_token": token}, timeout=30,
+        ))
+        code = status.get("status_code")
+        if code in (None, "FINISHED"):
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"IG 處理失敗: {status}")
+        time.sleep(10)
+    raise RuntimeError("IG 處理超過時間")
+
+
+def publish_images(image_urls, caption):
+    """One JPEG = single photo post; 2 to 10 JPEGs = carousel."""
+    token = os.environ["IG_TOKEN"].strip()
+    user_id = os.environ["IG_USER_ID"].strip()
+    BASE = _base(token)
+
+    if len(image_urls) == 1:
+        container = _check(requests.post(
+            f"{BASE}/{user_id}/media",
+            data={"image_url": image_urls[0], "caption": caption, "access_token": token}, timeout=60,
+        ))["id"]
+    else:
+        children = []
+        for url in image_urls[:10]:
+            cid = _check(requests.post(
+                f"{BASE}/{user_id}/media",
+                data={"image_url": url, "is_carousel_item": "true", "access_token": token}, timeout=60,
+            ))["id"]
+            _wait_ready(BASE, cid, token, minutes=3)
+            children.append(cid)
+        container = _check(requests.post(
+            f"{BASE}/{user_id}/media",
+            data={"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption,
+                  "access_token": token}, timeout=60,
+        ))["id"]
+    _wait_ready(BASE, container, token, minutes=3)
+    media_id = _check(requests.post(
+        f"{BASE}/{user_id}/media_publish",
+        data={"creation_id": container, "access_token": token}, timeout=60,
+    ))["id"]
+    print("圖文發布成功，media id:", media_id)
     return media_id
 
 
