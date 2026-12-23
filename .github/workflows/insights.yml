@@ -1,0 +1,38 @@
+name: 成效數字
+
+# 抓每則 Reel 和優惠圖文的觀看、觸及、收藏、留言，存到 data/insights.json。
+# 改 data/insights_request.txt 並 push 就會跑（不用開網頁按）。
+on:
+  push:
+    paths: ["data/insights_request.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: "17841477733767555"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3
+      - run: python tools/insights.py
+      - name: 存結果
+        run: |
+          git config user.name "howtobuy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/insights.json
+          git commit -m "更新成效數字" || true
+          git pull --rebase
+          git push
