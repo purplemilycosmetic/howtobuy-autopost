@@ -8,6 +8,9 @@ on:
     - cron: "40 9 * * *"
     - cron: "40 12 * * *"
   workflow_dispatch:
+  # 補發用：改這個檔案並 push 就會跑一次（不用開網頁按）。
+  push:
+    paths: ["data/run_daily.txt"]
 
 permissions:
   contents: write
