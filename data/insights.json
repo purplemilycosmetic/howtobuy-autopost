@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-23T02:45:20.373630+00:00",
+  "fetched_at": "2026-12-24T03:05:10.364969+00:00",
   "account": {
     "id": "17841477733767555",
     "followers_count": 0,
-    "media_count": 38,
+    "media_count": 42,
     "username": "howtobuy_ai"
   },
   "posts": [
@@ -140,6 +140,18 @@
       "name": "12 星座聖誕節怎麼過（3）"
     },
     {
+      "id": "18152061124579149",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_product_type": "REELS",
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhTW7G9BDc1/",
+      "timestamp": "2026-12-23T19:17:08+0000",
+      "insights_error": "(#10) Application does not have permission for this action",
+      "kind": "reel",
+      "name": "平安夜你是哪一種人"
+    },
+    {
       "id": "18155950309479075",
       "comments_count": 0,
       "like_count": 0,
@@ -258,6 +270,42 @@
       "insights_error": "(#10) Application does not have permission for this action",
       "kind": "deal",
       "name": "聖誕甜點清單 12/22"
+    },
+    {
+      "id": "18038122091883738",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_product_type": "FEED",
+      "media_type": "IMAGE",
+      "permalink": "https://www.instagram.com/p/DhRl8tnGkc5/",
+      "timestamp": "2026-12-23T02:49:39+0000",
+      "insights_error": "(#10) Application does not have permission for this action",
+      "kind": "deal",
+      "name": "聖誕手搖飲 12/23"
+    },
+    {
+      "id": "18059495027811288",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_product_type": "FEED",
+      "media_type": "IMAGE",
+      "permalink": "https://www.instagram.com/p/DhSFBbIo5xq/",
+      "timestamp": "2026-12-23T07:21:02+0000",
+      "insights_error": "(#10) Application does not have permission for this action",
+      "kind": "deal",
+      "name": "聖誕炸雞桶 12/23"
+    },
+    {
+      "id": "18155478154477244",
+      "comments_count": 0,
+      "like_count": 0,
+      "media_product_type": "FEED",
+      "media_type": "IMAGE",
+      "permalink": "https://www.instagram.com/p/DhUMbbhFVKj/",
+      "timestamp": "2026-12-24T03:04:13+0000",
+      "insights_error": "(#10) Application does not have permission for this action",
+      "kind": "deal",
+      "name": "聖誕咖啡 12/24"
     }
   ]
 }
