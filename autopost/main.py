@@ -74,10 +74,10 @@ def _from_queue(posted):
     return True
 
 
-# GitHub sometimes starts a scheduled run very late (e.g. 55 minutes after a
-# manual catch-up already posted that slot). A scheduled run skips if a Reel
-# went out within this many minutes.
-RECENT_MINUTES = 100
+# Emily 2026-12-24: 紫然 posts once every 2 to 3 days, not 3 times a day.
+# A scheduled run skips if a Reel went out within this many minutes, which also
+# covers GitHub starting a run late after a manual catch-up already posted.
+RECENT_MINUTES = 44 * 60
 
 
 def _posted_recently(posted):
@@ -94,7 +94,7 @@ def prepare():
         print("上次沒發成功，重試同一支")
         return True
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _posted_recently(posted):
-        print("剛剛已經發過 Reel（補發或排程晚到），這次排程不重複發。")
+        print("上一支 Reel 發出還不到兩天，這次排程不發。")
         return False
     if _from_queue(posted):
         return True
@@ -163,6 +163,8 @@ def publish():
     entry["posted_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     products.save_posted(posted)
     tell_workflow_posted()
+    entry["story_media_id"] = instagram.share_story(url, is_video=True)
+    products.save_posted(posted)
 
     # Keep the repo small: once the Reel is live, delete its video from the repo.
     # Instagram keeps its own copy, and Emily's library on her PC keeps the original.

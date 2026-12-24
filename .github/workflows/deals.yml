@@ -1,16 +1,12 @@
 name: 省錢優惠圖文
 
 on:
-  schedule:
-    # 每天 2 則：台灣時間約 10:00、15:00 發出（各提早 20 分鐘開始，時間是 UTC）。
-    - cron: "40 1 * * *"
-    - cron: "40 6 * * *"
-    # 備援：GitHub 偶爾會漏跑排程。晚一小時再試一次，若剛發過就自動跳過。
-    - cron: "47 2 * * *"
-    - cron: "47 7 * * *"
+  # 2026-12-24 起暫停自動排程：Emily 要紫然改成 2 到 3 天才發一則。
+  # 需要時用 Run workflow 或改 data/run_deals.txt 手動發。
   workflow_dispatch:
   # 補發用：改這個檔案並 push 就會跑一次（不用開網頁按）。
   push:
+    branches: [main]
     paths: ["data/run_deals.txt"]
 
 permissions:

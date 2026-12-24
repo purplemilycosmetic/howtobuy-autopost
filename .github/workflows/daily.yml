@@ -2,14 +2,13 @@ name: 每日發片
 
 on:
   schedule:
-    # 每天 3 支：台灣時間約 12:00、18:00、21:00 發出。
-    # GitHub 排程常會晚 5 到 20 分鐘，所以各提早 20 分鐘開始（時間是 UTC）。
-    - cron: "40 3 * * *"
+    # 紫然每 2 到 3 天發一支（Emily 2026-12-24）：每天台灣時間約 18:00 檢查一次，
+    # 上一支發出不到兩天、或下一支還沒到日期（not_before）就不發。時間是 UTC。
     - cron: "40 9 * * *"
-    - cron: "40 12 * * *"
   workflow_dispatch:
   # 補發用：改這個檔案並 push 就會跑一次（不用開網頁按）。
   push:
+    branches: [main]
     paths: ["data/run_daily.txt"]
 
 permissions:

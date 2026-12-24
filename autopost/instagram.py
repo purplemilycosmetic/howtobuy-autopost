@@ -113,6 +113,33 @@ def publish_images(image_urls, caption):
     return media_id
 
 
+def publish_story(media_url, is_video):
+    """Share the same video or image to the account's Instagram Story (Emily 2026-12-24).
+    Returns the story media id."""
+    token = os.environ["IG_TOKEN"].strip()
+    user_id = os.environ["IG_USER_ID"].strip()
+    BASE = _base(token)
+    data = {"media_type": "STORIES", "access_token": token}
+    data["video_url" if is_video else "image_url"] = media_url
+    container = _create_container(BASE, user_id, data, ai_generated=is_video)
+    _wait_ready(BASE, container, token, minutes=10)
+    media_id = _check(requests.post(
+        f"{BASE}/{user_id}/media_publish",
+        data={"creation_id": container, "access_token": token}, timeout=60,
+    ))["id"]
+    print("限時動態發布成功，media id:", media_id)
+    return media_id
+
+
+def share_story(media_url, is_video):
+    """Best effort: a failed Story never fails the post itself."""
+    try:
+        return publish_story(media_url, is_video)
+    except Exception as e:  # noqa: BLE001
+        print("::warning::限時動態沒發成功：", str(e)[:300])
+        return None
+
+
 def refresh_token(token):
     r = requests.get(
         "https://graph.instagram.com/refresh_access_token",

@@ -77,6 +77,10 @@ def run():
     _save(QUEUE, queue)
     _save(POSTED, posted)
     tell_workflow_posted()
+    story = instagram.share_story(urls[0], is_video=False)
+    if story:
+        posted[-1]["story_media_id"] = story
+        _save(POSTED, posted)
     # Keep the repo small: once the post is live, delete its images from the repo.
     # Instagram keeps its own copy, and Emily's library on her PC keeps the original.
     for p in item["images"]:
