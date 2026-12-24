@@ -34,6 +34,7 @@
 | `IG_TOKEN` | Instagram 權杖 |
 | `IG_USER_ID` | Instagram 帳號編號 |
 | `GEMINI_API_KEY` | Google AI Studio 的 API 金鑰 |
+| `THREADS_TOKEN`（選填） | Threads 權杖。有設定的話，IG 發出後會同步發到 Threads；沒設定就只發 IG |
 | `GH_PAT`（選填） | 讓權杖每月自動更新 |
 
 ## 其他

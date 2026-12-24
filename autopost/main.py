@@ -27,6 +27,12 @@ def pages_base():
     return f"https://{owner.lower()}.github.io/{repo}"
 
 
+def tell_workflow_posted():
+    """Lets the workflow run its Threads step only when this run really posted to Instagram."""
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
+        f.write("posted=true\n")
+
+
 QUEUE_JSON = os.path.join(ROOT, "data", "queue.json")
 
 
@@ -130,6 +136,7 @@ def publish():
     print("影片網址：", url)
     entry["ig_media_id"] = instagram.publish_reel(url, entry["caption"])
     products.save_posted(posted)
+    tell_workflow_posted()
 
     # Keep the repo small: once the Reel is live, delete its video from the repo.
     # Instagram keeps its own copy, and Emily's library on her PC keeps the original.
