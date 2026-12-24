@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
   # 補發用：改這個檔案並 push 就會跑一次（不用開網頁按）。
   push:
+    branches: [main]
     paths: ["data/run_daily.txt"]
 
 permissions:

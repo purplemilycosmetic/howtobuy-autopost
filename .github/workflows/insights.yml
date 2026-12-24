@@ -4,6 +4,7 @@ name: 成效數字
 # 改 data/insights_request.txt 並 push 就會跑（不用開網頁按）。
 on:
   push:
+    branches: [main]
     paths: ["data/insights_request.txt"]
   workflow_dispatch:
 
