@@ -20,17 +20,27 @@ def _check(r):
     return r.json()
 
 
+def _create_container(BASE, user_id, data, ai_generated=False):
+    """Create a media container. With ai_generated, ask Instagram to add its "AI info"
+    label (is_ai_generated, Instagram Platform changelog 2026-06-22). If Instagram rejects
+    that parameter, create the container again without it so the post still goes out."""
+    if ai_generated:
+        r = requests.post(f"{BASE}/{user_id}/media", data={**data, "is_ai_generated": "true"}, timeout=60)
+        if r.status_code < 400:
+            print("已加上 AI 資訊標籤")
+            return r.json()["id"]
+        print("AI 標籤參數被拒，改用不加標籤發文:", r.text[:300])
+    return _check(requests.post(f"{BASE}/{user_id}/media", data=data, timeout=60))["id"]
+
+
 def publish_reel(video_url, caption):
     token = os.environ["IG_TOKEN"].strip()
     user_id = os.environ["IG_USER_ID"].strip()
     BASE = _base(token)
 
-    container = _check(requests.post(
-        f"{BASE}/{user_id}/media",
-        data={"media_type": "REELS", "video_url": video_url, "caption": caption,
-              "share_to_feed": "true", "access_token": token},
-        timeout=60,
-    ))["id"]
+    data = {"media_type": "REELS", "video_url": video_url, "caption": caption,
+            "share_to_feed": "true", "access_token": token}
+    container = _create_container(BASE, user_id, data, ai_generated=True)
     print("IG 影片上傳中，container:", container)
 
     for _ in range(60):  # up to ~10 minutes
