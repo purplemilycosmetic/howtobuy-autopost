@@ -76,6 +76,13 @@ def run():
                    "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
     _save(QUEUE, queue)
     _save(POSTED, posted)
+    # Keep the repo small: once the post is live, delete its images from the repo.
+    # Instagram keeps its own copy, and Emily's library on her PC keeps the original.
+    for p in item["images"]:
+        path = os.path.join(ROOT, "docs", p)
+        if os.path.exists(path):
+            os.remove(path)
+            print("已刪除 repo 裡的圖片：", p)
     return True
 
 

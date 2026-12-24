@@ -17,7 +17,6 @@ from . import instagram, products, script_writer, site, video
 
 ROOT = products.ROOT
 MEDIA_DIR = os.path.join(ROOT, "docs", "media")
-KEEP_VIDEOS = 14  # older videos are deleted from the repo after posting
 
 
 def pages_base():
@@ -132,10 +131,12 @@ def publish():
     entry["ig_media_id"] = instagram.publish_reel(url, entry["caption"])
     products.save_posted(posted)
 
-    # Keep the repo small: delete old videos (Instagram keeps its own copy).
-    vids = sorted(glob.glob(os.path.join(MEDIA_DIR, "*.mp4")))
-    for old in vids[:-KEEP_VIDEOS]:
-        os.remove(old)
+    # Keep the repo small: once the Reel is live, delete its video from the repo.
+    # Instagram keeps its own copy, and Emily's library on her PC keeps the original.
+    path = os.path.join(ROOT, "docs", entry["video"])
+    if os.path.exists(path):
+        os.remove(path)
+        print("已刪除 repo 裡的影片：", entry["video"])
 
 
 def refresh():
