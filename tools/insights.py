@@ -24,7 +24,7 @@ def get(path, **params):
 
 
 def media_stats(mid, metrics):
-    out = get(mid, fields="caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink")
+    out = get(mid, fields="caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink,is_ai_generated")
     out.pop("caption", None)
     ins = get(f"{mid}/insights", metric=metrics)
     if "data" in ins:
