@@ -5,6 +5,7 @@
   python -m autopost.main refresh   print a refreshed Instagram token (used by the monthly workflow)
 """
 
+import datetime
 import glob
 import json
 import os
@@ -48,6 +49,9 @@ def _from_queue(posted):
         queue = json.load(f)
     if not queue:
         return False
+    if queue[0].get("not_before", "") > products.today():
+        print("下一支排在", queue[0]["not_before"], "，今天不發。")
+        return False
     item = queue.pop(0)
     n = max([e["n"] for e in posted], default=0) + 1
     entry = {
@@ -70,13 +74,34 @@ def _from_queue(posted):
     return True
 
 
+# GitHub sometimes starts a scheduled run very late (e.g. 55 minutes after a
+# manual catch-up already posted that slot). A scheduled run skips if a Reel
+# went out within this many minutes.
+RECENT_MINUTES = 100
+
+
+def _posted_recently(posted):
+    if not posted or not posted[-1].get("posted_at"):
+        return False
+    last = datetime.datetime.fromisoformat(posted[-1]["posted_at"])
+    age = datetime.datetime.now(datetime.timezone.utc) - last
+    return age < datetime.timedelta(minutes=RECENT_MINUTES)
+
+
 def prepare():
     posted = products.load_posted()
     if posted and not posted[-1].get("ig_media_id"):
         print("上次沒發成功，重試同一支")
         return True
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _posted_recently(posted):
+        print("剛剛已經發過 Reel（補發或排程晚到），這次排程不重複發。")
+        return False
     if _from_queue(posted):
         return True
+    # Emily 2026-12-22: Reels no longer feature products, so an empty queue posts nothing.
+    if os.path.exists(QUEUE_JSON):
+        print("::warning::影片佇列是空的，這次不發。")
+        return False
     items = products.load_products()
     posted = products.load_posted()
     product, n, idx = products.pick_next(items, posted)
@@ -135,6 +160,7 @@ def publish():
     _wait_online(url, os.path.getsize(os.path.join(ROOT, "docs", entry["video"])))
     print("影片網址：", url)
     entry["ig_media_id"] = instagram.publish_reel(url, entry["caption"])
+    entry["posted_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     products.save_posted(posted)
     tell_workflow_posted()
 
