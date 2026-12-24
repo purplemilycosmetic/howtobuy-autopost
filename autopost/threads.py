@@ -77,6 +77,8 @@ def _container(user_id, token, ai=False, **params):
         try:
             return _call("POST", f"{user_id}/threads", token, is_made_with_ai="true", **params)["id"]
         except RuntimeError as e:
+            if "is_made_with_ai" not in str(e):  # a dropped connection must not lose the label
+                raise
             print("加 AI 標籤沒成功，改用不加標籤再試：", e)
     return _call("POST", f"{user_id}/threads", token, **params)["id"]
 
@@ -108,7 +110,10 @@ def publish(token, caption, images=(), video=""):
             _wait(k, token)
         container = _container(uid, token, media_type="CAROUSEL", children=",".join(kids), text=text, topic_tag=topic)
     _wait(container, token)
-    return _call("POST", f"{uid}/threads_publish", token, creation_id=container)["id"]
+    try:
+        return _call("POST", f"{uid}/threads_publish", token, creation_id=container)["id"]
+    except RuntimeError as e:
+        raise RuntimeError(f"{e}。這篇可能已經發出去了，要自己補發前請先到 Threads 看") from None
 
 
 def run(kind):

@@ -23,6 +23,7 @@ class Threads(unittest.TestCase):
         self.root = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.root, "data"))
         self.sent, self.username, self.reject_ai, self.lose_publish = [], "howtobuy_ai", False, False
+        self.lose_container = False
         for p in (mock.patch.object(threads, "ROOT", self.root), mock.patch.object(threads, "POLL_SECONDS", 0),
                   mock.patch.dict(os.environ, {"THREADS_TOKEN": "tok", "PAGES_BASE_URL": "https://x.io/r"}),
                   mock.patch("requests.get", self.get), mock.patch("requests.post", self.post)):
@@ -36,7 +37,9 @@ class Threads(unittest.TestCase):
 
     def post(self, url, data=None, timeout=None):
         if self.reject_ai and "is_made_with_ai" in data:
-            return Resp({"error": {"message": "unknown parameter"}}, 400)
+            return Resp({"error": {"message": "Invalid parameter is_made_with_ai"}}, 400)
+        if self.lose_container and url.endswith("/threads"):
+            raise requests.ConnectionError()
         if url.endswith("threads_publish") and self.lose_publish:
             raise requests.ConnectionError("url with access_token=tok")
         self.sent.append((url.rsplit("/", 1)[1], data))
@@ -61,6 +64,11 @@ class Threads(unittest.TestCase):
         self.reject_ai = True
         self.assertEqual(self.go("daily", video="media/a.mp4"), "c2")
 
+    def test_dropped_connection_never_posts_without_label(self):
+        self.lose_container = True
+        self.assertEqual(self.go("daily", video="media/a.mp4"), "failed")
+        self.assertEqual(self.sent, [])
+
     def test_images(self):
         self.assertEqual(self.go("deals", images=["deals/a.jpg"]), "c2")
         self.assertEqual(self.sent[0][1]["media_type"], "IMAGE")
@@ -74,6 +82,7 @@ class Threads(unittest.TestCase):
         with mock.patch("builtins.print") as out:
             self.assertEqual(self.go("daily", video="media/a.mp4"), "failed")
         self.assertNotIn("tok", str(out.call_args_list))
+        self.assertIn("可能已經發出去", str(out.call_args_list))
         self.sent.clear()
         self.go("daily", video="media/a.mp4", threads="failed")
         self.assertEqual(self.sent, [])
