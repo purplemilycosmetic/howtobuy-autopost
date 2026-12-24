@@ -1,0 +1,39 @@
+name: 檢查 Threads 權杖
+
+# 只確認 THREADS_TOKEN 屬於哪個帳號，不會發文。
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-f1bg9f"]
+    paths: [".github/workflows/threads-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 確認權杖
+        run: |
+          python - <<'PY'
+          import os, sys
+          from autopost import threads
+          token = os.environ["THREADS_TOKEN"].strip()
+          if not token:
+              sys.exit("::error::THREADS_TOKEN 還沒設定")
+          me = threads._call("GET", "me", token, fields="id,username")
+          print("::notice::Threads 帳號：@" + me["username"])
+          if me["username"].lower() != threads.USERNAME:
+              sys.exit("::error::帳號不對")
+          limit = threads._call("GET", "me/threads_publishing_limit", token, fields="quota_usage,config")
+          print("::notice::可以讀到發文額度：", limit.get("data"))
+          PY
