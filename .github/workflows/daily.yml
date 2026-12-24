@@ -61,8 +61,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: 發到 Instagram
+        id: instagram
         if: steps.prepare.outputs.ready == 'true'
         run: python -m autopost.main publish
+
+      # 只在 IG 確認發出後才跑；失敗或太久都不影響 IG，也不會重發。
+      - name: 同步到 Threads
+        if: steps.instagram.outputs.posted == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python -m autopost.threads daily
 
       - name: 記錄已發文
         if: steps.prepare.outputs.ready == 'true'

@@ -14,7 +14,7 @@ import time
 import requests
 
 from . import instagram, products
-from .main import pages_base
+from .main import pages_base, tell_workflow_posted
 
 ROOT = products.ROOT
 QUEUE = os.path.join(ROOT, "data", "deals_queue.json")
@@ -76,6 +76,7 @@ def run():
                    "posted_at": datetime.datetime.now(datetime.timezone.utc).isoformat()})
     _save(QUEUE, queue)
     _save(POSTED, posted)
+    tell_workflow_posted()
     # Keep the repo small: once the post is live, delete its images from the repo.
     # Instagram keeps its own copy, and Emily's library on her PC keeps the original.
     for p in item["images"]:

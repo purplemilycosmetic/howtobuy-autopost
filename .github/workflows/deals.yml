@@ -38,7 +38,17 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: 發優惠圖文到 Instagram
+        id: instagram
         run: python -m autopost.deals
+
+      # 只在 IG 確認發出後才跑；失敗或太久都不影響 IG，也不會重發。
+      - name: 同步到 Threads
+        if: steps.instagram.outputs.posted == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python -m autopost.threads deals
 
       - name: 記錄已發文
         run: |
