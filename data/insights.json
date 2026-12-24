@@ -1,15 +1,16 @@
 {
-  "fetched_at": "2026-12-24T03:05:10.364969+00:00",
+  "fetched_at": "2026-12-24T04:18:04.619530+00:00",
   "account": {
     "id": "17841477733767555",
     "followers_count": 0,
-    "media_count": 42,
+    "media_count": 43,
     "username": "howtobuy_ai"
   },
   "posts": [
     {
       "id": "17932648029447293",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -22,6 +23,7 @@
     {
       "id": "18119749844618753",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -34,6 +36,7 @@
     {
       "id": "18110458772200402",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -46,6 +49,7 @@
     {
       "id": "18347822185261754",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -58,6 +62,7 @@
     {
       "id": "18671274523040135",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -70,6 +75,7 @@
     {
       "id": "17953271418402253",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -82,6 +88,7 @@
     {
       "id": "18155390926559596",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -94,6 +101,7 @@
     {
       "id": "18139320709786909",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -106,6 +114,7 @@
     {
       "id": "18138909740499712",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -118,6 +127,7 @@
     {
       "id": "18119486441124930",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -130,6 +140,7 @@
     {
       "id": "18662643886014641",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -142,6 +153,7 @@
     {
       "id": "18152061124579149",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "REELS",
       "media_type": "VIDEO",
@@ -152,8 +164,22 @@
       "name": "平安夜你是哪一種人"
     },
     {
+      "id": "18189725515438844",
+      "comments_count": 0,
+      "is_ai_generated": true,
+      "like_count": 0,
+      "media_product_type": "REELS",
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/reel/DhUUtcyB_3I/",
+      "timestamp": "2026-12-24T04:17:01+0000",
+      "insights_error": "(#10) Application does not have permission for this action",
+      "kind": "reel",
+      "name": "2026 流行語考試"
+    },
+    {
       "id": "18155950309479075",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -166,6 +192,7 @@
     {
       "id": "18032885057699884",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -178,6 +205,7 @@
     {
       "id": "18104518544087687",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -190,6 +218,7 @@
     {
       "id": "18120913985040295",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -202,6 +231,7 @@
     {
       "id": "18118244198129656",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -214,6 +244,7 @@
     {
       "id": "18172714687469190",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -226,6 +257,7 @@
     {
       "id": "17995409568075261",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -238,6 +270,7 @@
     {
       "id": "17910132798355448",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -250,6 +283,7 @@
     {
       "id": "17925247299465076",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -262,6 +296,7 @@
     {
       "id": "18141069295674482",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -274,6 +309,7 @@
     {
       "id": "18038122091883738",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -286,6 +322,7 @@
     {
       "id": "18059495027811288",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
@@ -298,6 +335,7 @@
     {
       "id": "18155478154477244",
       "comments_count": 0,
+      "is_ai_generated": false,
       "like_count": 0,
       "media_product_type": "FEED",
       "media_type": "IMAGE",
