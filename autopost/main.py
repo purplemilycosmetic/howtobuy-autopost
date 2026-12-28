@@ -77,7 +77,7 @@ def _from_queue(posted):
 # Emily 2026-12-24: 紫然 posts once every 2 to 3 days, not 3 times a day.
 # A scheduled run skips if a Reel went out within this many minutes, which also
 # covers GitHub starting a run late after a manual catch-up already posted.
-RECENT_MINUTES = 44 * 60
+RECENT_MINUTES = 36 * 60
 
 
 def _posted_recently(posted):
@@ -94,7 +94,7 @@ def prepare():
         print("上次沒發成功，重試同一支")
         return True
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _posted_recently(posted):
-        print("上一支 Reel 發出還不到兩天，這次排程不發。")
+        print("上一支 Reel 發出還不到 36 小時，這次排程不發。")
         return False
     if _from_queue(posted):
         return True
